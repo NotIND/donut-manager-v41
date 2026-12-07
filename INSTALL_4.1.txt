@@ -1,0 +1,23 @@
+DONUT MANAGER 4.1 — EXPERIMENTAL BEDROCK STATIONARY INPUT
+
+VPS upgrade (existing 4.0, from separate ZIP extraction):
+  bash ~/dm41/scripts/upgrade-vps.sh --check-only
+  bash ~/dm41/scripts/upgrade-vps.sh
+The check-only runs staged unit tests and the installed real Bedrock serializer.
+The upgrade copies an explicit source-only allowlist, backs it up, and restarts services using existing noninteractive sudo permission. It does not replace data/, auth caches, credentials, certificates, VPN configuration, or services. No fresh install or Git reset.
+
+Android Termux (LAN/private IPv4 server you administer, not public Internet):
+  pkg update && pkg install nodejs-lts git unzip tmux openssl python -y
+  termux-setup-storage
+  mkdir -p ~/donut-manager-41
+  unzip -o ~/storage/downloads/Donut_Manager_4.1_Experimental.zip -d ~/donut-manager-41
+  cd ~/donut-manager-41
+  node -v   # must be >=24
+  DONUT_TERMUX_LAN=1 DONUT_RAKNET_BACKEND=jsp-raknet bash start.sh --local
+Open http://127.0.0.1:3000 on the phone. For a background tmux session:
+  termux-wake-lock
+  tmux new -s donut41
+  cd ~/donut-manager-41 && DONUT_TERMUX_LAN=1 DONUT_RAKNET_BACKEND=jsp-raknet bash start.sh --local
+Detach with Ctrl+B, then D. Android can still kill background processes; no guarantee of 24/7 uptime.
+
+On a permitted test server with Bedrock 1.26.60, stop one test account, enable Experimental stationary input, optionally enable Hold sneak, and start. Test login, stationary input, teleport, menu, and disconnect; keep other accounts unchanged. This is not a complete physics engine. Explicit server kicks remain terminal; do not use to circumvent service restrictions.
